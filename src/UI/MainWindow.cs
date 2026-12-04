@@ -301,9 +301,10 @@ namespace AutoDraw.UI
             stack.Controls.Add(tpl);
 
             var buttons = new FlowLayoutPanel { Size = new Size(w, 34), BackColor = _theme.Back, Margin = new Padding(0, 14, 0, 0) };
-            buttons.Controls.Add(_reload);
-            buttons.Controls.Add(_numbering);
-            buttons.Controls.Add(_modelsButton);
+            // three buttons on one row: sized to fit the column (a fourth would wrap out of sight)
+            _reload.Size = new Size(72, 26); _numbering.Size = new Size(92, 26); _modelsButton.Size = new Size(76, 26);
+            foreach (Control b in new Control[] { _reload, _numbering, _modelsButton }) { b.Margin = new Padding(0, 0, 6, 0); buttons.Controls.Add(b); }
+            buttons.WrapContents = false;
             stack.Controls.Add(buttons);
 
             stack.Controls.Add(Caption("Sheets for", w));
